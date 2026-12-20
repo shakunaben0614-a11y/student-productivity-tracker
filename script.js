@@ -1,3 +1,4 @@
+
 let tasks = JSON.parse(localStorage.getItem("studentTasks")) || [];
 
 function saveTasks() {
@@ -7,9 +8,13 @@ function saveTasks() {
 function addTask() {
     const input = document.getElementById("taskInput");
     const subjectInput = document.getElementById("subjectInput");
+    const priorityInput = document.getElementById("priorityInput");
+    const dueDateInput = document.getElementById("dueDateInput");
 
     const taskName = input.value.trim();
     const subject = subjectInput.value;
+    const priority = priorityInput.value;
+    const dueDate = dueDateInput.value;
 
     if (taskName === "") {
         alert("Please enter a task!");
@@ -25,11 +30,15 @@ function addTask() {
         id: Date.now(),
         name: taskName,
         subject: subject,
+        priority: priority,
+        dueDate: dueDate,
         completed: false
     });
 
     input.value = "";
     subjectInput.value = "";
+    priorityInput.value = "Medium";
+    dueDateInput.value = "";
 
     saveTasks();
     updateDashboard();
@@ -102,12 +111,41 @@ function updateDashboard() {
         }
 
         const subject = document.createElement("small");
-        subject.textContent = task.subject || "Other";
+        subject.textContent = "Subject: " + (task.subject || "Other");
         subject.style.display = "block";
         subject.style.color = "#777";
-        subject.style.marginTop = "5px";
+        subject.style.marginTop = "6px";
 
-        details.append(name, subject);
+        const priority = document.createElement("small");
+        priority.textContent = "Priority: " + (task.priority || "Medium");
+        priority.style.display = "block";
+        priority.style.marginTop = "5px";
+        priority.style.fontWeight = "bold";
+
+        if (task.priority === "High") {
+            priority.style.color = "#e74c3c";
+        } else if (task.priority === "Low") {
+            priority.style.color = "#269b68";
+        } else {
+            priority.style.color = "#d99420";
+        }
+
+        const dueDate = document.createElement("small");
+        dueDate.textContent = "Due: " + (
+            task.dueDate
+                ? new Date(task.dueDate + "T00:00:00").toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                })
+                : "No deadline"
+        );
+
+        dueDate.style.display = "block";
+        dueDate.style.color = "#8064d8";
+        dueDate.style.marginTop = "5px";
+
+        details.append(name, subject, priority, dueDate);
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
