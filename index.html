@@ -44,10 +44,25 @@
             <h2>Today's Tasks</h2>
 
             <div class="task-input">
-                <input type="text" id="taskInput"
-                    placeholder="Enter your study task">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your study task"
+                >
+
+                <select id="subjectInput">
+                    <option value="">Select Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Communication">Communication</option>
+                    <option value="Humanities">Humanities</option>
+                    <option value="Other">Other</option>
+                </select>
 
                 <button onclick="addTask()">Add Task</button>
+
             </div>
 
             <ul id="taskList"></ul>
