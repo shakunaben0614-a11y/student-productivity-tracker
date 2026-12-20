@@ -5,6 +5,7 @@ function saveTasks() {
     localStorage.setItem("studentTasks", JSON.stringify(tasks));
 }
 
+// ADD TASK
 function addTask() {
     const input = document.getElementById("taskInput");
     const subjectInput = document.getElementById("subjectInput");
@@ -45,6 +46,7 @@ function addTask() {
     updateDashboard();
 }
 
+// COMPLETE TASK
 function toggleTask(id) {
     tasks = tasks.map(task => {
         if (task.id === id) {
@@ -57,6 +59,7 @@ function toggleTask(id) {
     updateDashboard();
 }
 
+// DELETE TASK
 function deleteTask(id) {
     tasks = tasks.filter(task => task.id !== id);
 
@@ -64,8 +67,8 @@ function deleteTask(id) {
     updateDashboard();
 }
 
+// UPDATE DASHBOARD
 function updateDashboard() {
-
     const total = tasks.length;
 
     const completed = tasks.filter(
@@ -92,7 +95,6 @@ function updateDashboard() {
     taskList.innerHTML = "";
 
     tasks.forEach(task => {
-
         const li = document.createElement("li");
 
         // CHECKBOX
@@ -139,23 +141,22 @@ function updateDashboard() {
         }
 
         // DUE DATE
-      const dueDate = document.createElement("small");
+        const dueDate = document.createElement("small");
 
-dueDate.textContent = "Due: " + (
-    task.dueDate
-        ? new Date(task.dueDate + "T00:00:00").toLocaleDateString("en-IN", {
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        })
-        : "No deadline"
-);
+        dueDate.textContent = "Due: " + (
+            task.dueDate
+                ? new Date(task.dueDate + "T00:00:00").toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                })
+                : "No deadline"
+        );
 
-dueDate.style.display = "block";
-dueDate.style.color = "#8064d8";
-dueDate.style.marginTop = "5px";
+        dueDate.style.display = "block";
+        dueDate.style.color = "#8064d8";
+        dueDate.style.marginTop = "5px";
 
-        // ADD DETAILS
         details.append(name, subject, priority, dueDate);
 
         // DELETE BUTTON
@@ -170,14 +171,16 @@ dueDate.style.marginTop = "5px";
         li.append(checkbox, details, deleteButton);
         taskList.appendChild(li);
     });
-}
 
-updateDashboard();
+    // REFRESH CALENDAR WHEN TASKS CHANGE
+    renderCalendar();
+}
 
 // WEEKLY STUDY CALENDAR
 
 let currentWeek = new Date();
 
+// GET MONDAY OF CURRENT WEEK
 function getMonday(date) {
     const monday = new Date(date);
     const day = monday.getDay();
@@ -188,14 +191,15 @@ function getMonday(date) {
     return monday;
 }
 
+// FORMAT DATE
 function formatDate(date) {
     return date.toLocaleDateString("en-IN", {
         day: "numeric",
         month: "short"
     });
-    renderCalendar();
 }
 
+// DISPLAY CALENDAR
 function renderCalendar() {
     const calendarGrid = document.getElementById("calendarGrid");
     const weekRange = document.getElementById("weekRange");
@@ -224,7 +228,9 @@ function renderCalendar() {
             String(date.getMonth() + 1).padStart(2, "0") + "-" +
             String(date.getDate()).padStart(2, "0");
 
-        const dayTasks = tasks.filter(task => task.dueDate === dateString);
+        const dayTasks = tasks.filter(
+            task => task.dueDate === dateString
+        );
 
         const dayCard = document.createElement("div");
         dayCard.className = "calendar-day";
@@ -233,17 +239,20 @@ function renderCalendar() {
             dayCard.classList.add("today");
         }
 
+        // DAY NAME
         const dayName = document.createElement("h4");
         dayName.textContent = date.toLocaleDateString("en-IN", {
             weekday: "short"
         });
 
+        // DATE NUMBER
         const dateNumber = document.createElement("div");
         dateNumber.className = "date-number";
         dateNumber.textContent = date.getDate();
 
         dayCard.append(dayName, dateNumber);
 
+        // TASKS FOR THIS DAY
         if (dayTasks.length === 0) {
             const empty = document.createElement("p");
             empty.className = "calendar-empty";
@@ -270,18 +279,17 @@ function renderCalendar() {
     }
 }
 
-// WEEK NAVIGATION
-
+// PREVIOUS WEEK
 document.getElementById("prevWeek").addEventListener("click", () => {
     currentWeek.setDate(currentWeek.getDate() - 7);
     renderCalendar();
 });
 
+// NEXT WEEK
 document.getElementById("nextWeek").addEventListener("click", () => {
     currentWeek.setDate(currentWeek.getDate() + 7);
     renderCalendar();
 });
 
-// INITIAL CALENDAR
-renderCalendar();
-
+// INITIAL LOAD
+updateDashboard();
