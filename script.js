@@ -101,8 +101,10 @@ function updateDashboard() {
         });
 
         const details = document.createElement("div");
-        details.className = "task-name";
-
+details.className = "task-name";
+details.style.display = "flex";
+details.style.flexDirection = "column";
+details.style.gap = "6px";
         const name = document.createElement("span");
         name.textContent = task.name;
 
