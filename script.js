@@ -7,20 +7,31 @@ function saveTasks() {
 
 function addTask() {
     const input = document.getElementById("taskInput");
+    const subjectInput = document.getElementById("subjectInput");
+
     const taskName = input.value.trim();
+    const subject = subjectInput.value;
 
     if (taskName === "") {
         alert("Please enter a task!");
         return;
     }
 
+    if (subject === "") {
+        alert("Please select a subject!");
+        return;
+    }
+
     tasks.push({
         id: Date.now(),
         name: taskName,
+        subject: subject,
         completed: false
     });
 
     input.value = "";
+    subjectInput.value = "";
+
     saveTasks();
     updateDashboard();
 }
@@ -81,13 +92,23 @@ function updateDashboard() {
             toggleTask(task.id);
         });
 
+        const details = document.createElement("div");
+        details.className = "task-name";
+
         const name = document.createElement("span");
         name.textContent = task.name;
-        name.className = "task-name";
 
         if (task.completed) {
             name.classList.add("completed");
         }
+
+        const subject = document.createElement("small");
+        subject.textContent = task.subject || "Other";
+        subject.style.display = "block";
+        subject.style.color = "#777";
+        subject.style.marginTop = "5px";
+
+        details.append(name, subject);
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
@@ -97,7 +118,7 @@ function updateDashboard() {
             deleteTask(task.id);
         });
 
-        li.append(checkbox, name, deleteButton);
+        li.append(checkbox, details, deleteButton);
         taskList.appendChild(li);
     });
 }
