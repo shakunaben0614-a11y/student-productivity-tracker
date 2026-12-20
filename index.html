@@ -4,21 +4,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Productivity Tracker</title>
+    <title>Student Productivity Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Student Productivity Tracker</h1>
-    <p>Organize your studies. Track your progress.</p>
+    <header>
+        <h1>Student Productivity Tracker</h1>
+        <p>Organize your studies. Track your progress.</p>
+    </header>
 
-    <h2>Today's Tasks</h2>
+    <main>
+        <section class="dashboard">
+            <div class="card">
+                <h3>Total Tasks</h3>
+                <p id="totalTasks">0</p>
+            </div>
 
-    <input type="text" id="taskInput" placeholder="Enter your task">
+            <div class="card">
+                <h3>Completed</h3>
+                <p id="completedTasks">0</p>
+            </div>
 
-    <button onclick="addTask()">Add Task</button>
+            <div class="card">
+                <h3>Pending</h3>
+                <p id="pendingTasks">0</p>
+            </div>
+        </section>
 
-    <ul id="taskList"></ul>
+        <section class="progress-section">
+            <h2>Overall Progress</h2>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+            <p id="progressText">0% completed</p>
+        </section>
+
+        <section class="task-section">
+            <h2>Today's Tasks</h2>
+
+            <div class="task-input">
+                <input type="text" id="taskInput"
+                    placeholder="Enter your study task">
+
+                <button onclick="addTask()">Add Task</button>
+            </div>
+
+            <ul id="taskList"></ul>
+        </section>
+    </main>
 
     <script src="script.js"></script>
 </body>
