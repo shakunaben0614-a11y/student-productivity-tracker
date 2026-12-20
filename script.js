@@ -8,9 +8,13 @@ function saveTasks() {
 function addTask() {
     const input = document.getElementById("taskInput");
     const subjectInput = document.getElementById("subjectInput");
+    const priorityInput = document.getElementById("priorityInput");
+    const dueDateInput = document.getElementById("dueDateInput");
 
     const taskName = input.value.trim();
     const subject = subjectInput.value;
+    const priority = priorityInput ? priorityInput.value : "Medium";
+    const dueDate = dueDateInput ? dueDateInput.value : "";
 
     if (taskName === "") {
         alert("Please enter a task!");
@@ -26,11 +30,16 @@ function addTask() {
         id: Date.now(),
         name: taskName,
         subject: subject,
+        priority: priority,
+        dueDate: dueDate,
         completed: false
     });
 
     input.value = "";
     subjectInput.value = "";
+
+    if (priorityInput) priorityInput.value = "Medium";
+    if (dueDateInput) dueDateInput.value = "";
 
     saveTasks();
     updateDashboard();
@@ -56,6 +65,7 @@ function deleteTask(id) {
 }
 
 function updateDashboard() {
+
     const total = tasks.length;
 
     const completed = tasks.filter(
@@ -82,8 +92,10 @@ function updateDashboard() {
     taskList.innerHTML = "";
 
     tasks.forEach(task => {
+
         const li = document.createElement("li");
 
+        // CHECKBOX
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.checked = task.completed;
@@ -92,9 +104,11 @@ function updateDashboard() {
             toggleTask(task.id);
         });
 
+        // TASK DETAILS
         const details = document.createElement("div");
         details.className = "task-name";
 
+        // TASK NAME
         const name = document.createElement("span");
         name.textContent = task.name;
 
@@ -102,14 +116,51 @@ function updateDashboard() {
             name.classList.add("completed");
         }
 
+        // SUBJECT
         const subject = document.createElement("small");
-        subject.textContent = task.subject || "Other";
+        subject.textContent = "Subject: " + (task.subject || "Other");
         subject.style.display = "block";
         subject.style.color = "#777";
-        subject.style.marginTop = "5px";
+        subject.style.marginTop = "6px";
 
-        details.append(name, subject);
+        // PRIORITY
+        const priority = document.createElement("small");
+        priority.textContent = "Priority: " + (task.priority || "Medium");
+        priority.style.display = "block";
+        priority.style.marginTop = "5px";
+        priority.style.fontWeight = "bold";
 
+        if (task.priority === "High") {
+            priority.style.color = "#e74c3c";
+        } else if (task.priority === "Low") {
+            priority.style.color = "#269b68";
+        } else {
+            priority.style.color = "#d99420";
+        }
+
+        // DUE DATE
+        const dueDate = document.createElement("small");
+        let dateText = "No deadline";
+
+        if (task.dueDate) {
+            const date = new Date(task.dueDate + "T00:00:00");
+
+            dateText = date.toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            });
+        }
+
+        dueDate.textContent = "Due date: " + dateText;
+        dueDate.style.display = "block";
+        dueDate.style.color = "#5936a8";
+        dueDate.style.marginTop = "5px";
+
+        // ADD DETAILS
+        details.append(name, subject, priority, dueDate);
+
+        // DELETE BUTTON
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
