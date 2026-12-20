@@ -1,5 +1,9 @@
 
-let tasks = [];
+let tasks = JSON.parse(localStorage.getItem("studentTasks")) || [];
+
+function saveTasks() {
+    localStorage.setItem("studentTasks", JSON.stringify(tasks));
+}
 
 function addTask() {
     const input = document.getElementById("taskInput");
@@ -17,86 +21,85 @@ function addTask() {
     });
 
     input.value = "";
-
-    displayTasks();
+    saveTasks();
     updateDashboard();
 }
 
-function displayTasks() {
-    const taskList = document.getElementById("taskList");
+function toggleTask(id) {
+    tasks = tasks.map(task => {
+        if (task.id === id) {
+            task.completed = !task.completed;
+        }
+        return task;
+    });
 
+    saveTasks();
+    updateDashboard();
+}
+
+function deleteTask(id) {
+    tasks = tasks.filter(task => task.id !== id);
+
+    saveTasks();
+    updateDashboard();
+}
+
+function updateDashboard() {
+    const total = tasks.length;
+
+    const completed = tasks.filter(
+        task => task.completed
+    ).length;
+
+    const pending = total - completed;
+
+    document.getElementById("totalTasks").textContent = total;
+    document.getElementById("completedTasks").textContent = completed;
+    document.getElementById("pendingTasks").textContent = pending;
+
+    const progress = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("progressFill").style.width =
+        progress + "%";
+
+    document.getElementById("progressText").textContent =
+        progress + "% completed";
+
+    const taskList = document.getElementById("taskList");
     taskList.innerHTML = "";
 
-    tasks.forEach(function(task) {
+    tasks.forEach(task => {
         const li = document.createElement("li");
 
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.checked = task.completed;
 
-        checkbox.addEventListener("change", function() {
-            task.completed = checkbox.checked;
-            displayTasks();
-            updateDashboard();
+        checkbox.addEventListener("change", () => {
+            toggleTask(task.id);
         });
 
-        const span = document.createElement("span");
-        span.textContent = task.name;
-        span.className = task.completed
-            ? "task-name completed"
-            : "task-name";
+        const name = document.createElement("span");
+        name.textContent = task.name;
+        name.className = "task-name";
+
+        if (task.completed) {
+            name.classList.add("completed");
+        }
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
 
-        deleteButton.addEventListener("click", function() {
-            tasks = tasks.filter(function(item) {
-                return item.id !== task.id;
-            });
-
-            displayTasks();
-            updateDashboard();
+        deleteButton.addEventListener("click", () => {
+            deleteTask(task.id);
         });
 
-        li.appendChild(checkbox);
-        li.appendChild(span);
-        li.appendChild(deleteButton);
-
+        li.append(checkbox, name, deleteButton);
         taskList.appendChild(li);
     });
 }
-
-function updateDashboard() {
-    const total = tasks.length;
-
-    const completed = tasks.filter(function(task) {
-        return task.completed;
-    }).length;
-
-    const pending = total - completed;
-
-    const percentage = total === 0
-        ? 0
-        : Math.round((completed / total) * 100);
-
-    document.getElementById("totalTasks").textContent = total;
-
-    document.getElementById("completedTasks").textContent = completed;
-
-    document.getElementById("pendingTasks").textContent = pending;
-
-    document.getElementById("progressFill").style.width =
-        percentage + "%";
-
-    document.getElementById("progressText").textContent =
-        percentage + "% completed";
-}
-
-document.getElementById("taskInput").addEventListener("keypress", function(event) {
-    if (event.key === "Enter") {
-        addTask();
-    }
-});
 
 updateDashboard();
