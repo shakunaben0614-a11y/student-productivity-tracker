@@ -173,3 +173,115 @@ dueDate.style.marginTop = "5px";
 }
 
 updateDashboard();
+
+// WEEKLY STUDY CALENDAR
+
+let currentWeek = new Date();
+
+function getMonday(date) {
+    const monday = new Date(date);
+    const day = monday.getDay();
+
+    monday.setDate(monday.getDate() - (day === 0 ? 6 : day - 1));
+    monday.setHours(0, 0, 0, 0);
+
+    return monday;
+}
+
+function formatDate(date) {
+    return date.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short"
+    });
+    renderCalendar();
+}
+
+function renderCalendar() {
+    const calendarGrid = document.getElementById("calendarGrid");
+    const weekRange = document.getElementById("weekRange");
+
+    if (!calendarGrid || !weekRange) return;
+
+    calendarGrid.innerHTML = "";
+
+    const monday = getMonday(currentWeek);
+    const sunday = new Date(monday);
+
+    sunday.setDate(monday.getDate() + 6);
+
+    weekRange.textContent =
+        formatDate(monday) + " - " + formatDate(sunday);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    for (let i = 0; i < 7; i++) {
+        const date = new Date(monday);
+        date.setDate(monday.getDate() + i);
+
+        const dateString =
+            date.getFullYear() + "-" +
+            String(date.getMonth() + 1).padStart(2, "0") + "-" +
+            String(date.getDate()).padStart(2, "0");
+
+        const dayTasks = tasks.filter(task => task.dueDate === dateString);
+
+        const dayCard = document.createElement("div");
+        dayCard.className = "calendar-day";
+
+        if (date.getTime() === today.getTime()) {
+            dayCard.classList.add("today");
+        }
+
+        const dayName = document.createElement("h4");
+        dayName.textContent = date.toLocaleDateString("en-IN", {
+            weekday: "short"
+        });
+
+        const dateNumber = document.createElement("div");
+        dateNumber.className = "date-number";
+        dateNumber.textContent = date.getDate();
+
+        dayCard.append(dayName, dateNumber);
+
+        if (dayTasks.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "calendar-empty";
+            empty.textContent = "No tasks";
+            dayCard.appendChild(empty);
+        } else {
+            dayTasks.forEach(task => {
+                const taskItem = document.createElement("div");
+                taskItem.className = "calendar-task";
+
+                taskItem.textContent =
+                    task.name + " (" + (task.subject || "Other") + ")";
+
+                if (task.completed) {
+                    taskItem.style.textDecoration = "line-through";
+                    taskItem.style.opacity = "0.6";
+                }
+
+                dayCard.appendChild(taskItem);
+            });
+        }
+
+        calendarGrid.appendChild(dayCard);
+    }
+}
+
+// WEEK NAVIGATION
+
+document.getElementById("prevWeek").addEventListener("click", () => {
+    currentWeek.setDate(currentWeek.getDate() - 7);
+    renderCalendar();
+});
+
+document.getElementById("nextWeek").addEventListener("click", () => {
+    currentWeek.setDate(currentWeek.getDate() + 7);
+    renderCalendar();
+});
+
+// INITIAL CALENDAR
+renderCalendar();
+
