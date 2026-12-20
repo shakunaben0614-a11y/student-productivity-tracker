@@ -160,3 +160,31 @@ button:hover {
         flex-direction: column;
     }
 }
+
+.task-input {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.task-input input,
+.task-input select {
+    flex: 1 1 180px;
+}
+
+.task-input button {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+    .task-input {
+        flex-direction: column;
+    }
+
+    .task-input input,
+    .task-input select,
+    .task-input button {
+        width: 100%;
+    }
+}
+
