@@ -32,59 +32,40 @@
             </div>
         </section>
 
-        
-<section class="calendar-section">
-
-    <div class="calendar-heading">
-        <h2>Weekly Study Calendar</h2>
-
-        <div class="calendar-navigation">
-            <button id="prevWeek">Previous</button>
-            <span id="weekRange">This Week</span>
-            <button id="nextWeek">Next</button>
-        </div>
-    </div>
-
-    <div class="calendar-grid" id="calendarGrid">
-    </div>
-
-</section>
-
+        <section class="progress-section">
+            <h2>Overall Progress</h2>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+            <p id="progressText">0% completed</p>
+        </section>
 
         <section class="task-section">
             <h2>Today's Tasks</h2>
 
-            
-<div class="task-input">
+            <div class="task-input">
+                <input type="text" id="taskInput" placeholder="Enter your study task">
 
-    <input
-        type="text"
-        id="taskInput"
-        placeholder="Enter your study task"
-    >
+                <select id="subjectInput">
+                    <option value="">Select Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Communication">Communication</option>
+                    <option value="Humanities">Humanities</option>
+                    <option value="Other">Other</option>
+                </select>
 
-    <select id="subjectInput">
-        <option value="">Select Subject</option>
-        <option value="Mathematics">Mathematics</option>
-        <option value="Electronics">Electronics</option>
-        <option value="Programming">Programming</option>
-        <option value="Communication">Communication</option>
-        <option value="Humanities">Humanities</option>
-        <option value="Other">Other</option>
-    </select>
+                <select id="priorityInput">
+                    <option value="Medium">Medium Priority</option>
+                    <option value="High">High Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
 
-    <select id="priorityInput">
-        <option value="Medium">Medium Priority</option>
-        <option value="High">High Priority</option>
-        <option value="Low">Low Priority</option>
-    </select>
+                <input type="date" id="dueDateInput">
 
-    <input type="date" id="dueDateInput">
-
-    <button onclick="addTask()">Add Task</button>
-
-</div>
-
+                <button onclick="addTask()">Add Task</button>
+            </div>
 
             <ul id="taskList"></ul>
         </section>
