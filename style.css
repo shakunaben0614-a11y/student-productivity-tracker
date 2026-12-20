@@ -1,82 +1,85 @@
 
-/* GENERAL PAGE STYLING */
+/* RESET */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+/* PAGE */
 body {
     font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #222;
+    background: linear-gradient(135deg, #eef0ff, #f8f3ff);
+    color: #252447;
     padding: 30px;
 }
 
-/* MAIN DASHBOARD */
 .container {
     max-width: 1000px;
-    margin: 0 auto;
+    margin: auto;
 }
 
+/* HEADER */
 h1 {
     text-align: center;
-    color: #243b6b;
+    color: #5936a8;
     margin-bottom: 10px;
 }
 
 .subtitle {
     text-align: center;
-    color: #666;
+    color: #77718f;
     margin-bottom: 30px;
 }
 
-/* STATISTICS CARDS */
+/* STATISTICS */
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+    gap: 18px;
     margin-bottom: 25px;
 }
 
 .stat-card {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
+    background: linear-gradient(135deg, #ffffff, #eeeaff);
+    padding: 25px;
+    border-radius: 15px;
     text-align: center;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 5px 18px rgba(88, 54, 168, 0.12);
+    border-bottom: 4px solid #8064d8;
 }
 
 .stat-card h3 {
-    color: #666;
+    color: #77718f;
     font-size: 15px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .stat-card p {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: bold;
-    color: #243b6b;
+    color: #5936a8;
 }
 
-/* PROGRESS SECTION */
+/* PROGRESS */
 .progress-section {
     background: white;
-    padding: 20px;
-    border-radius: 12px;
+    padding: 25px;
+    border-radius: 15px;
     margin-bottom: 25px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 5px 18px rgba(88, 54, 168, 0.10);
 }
 
-.progress-section h2 {
-    margin-bottom: 15px;
-    color: #243b6b;
+.progress-section h2,
+.task-section h2 {
+    color: #5936a8;
+    margin-bottom: 18px;
 }
 
 .progress-bar {
     width: 100%;
-    height: 14px;
-    background: #e5e7eb;
+    height: 15px;
+    background: #e8e2fa;
     border-radius: 20px;
     overflow: hidden;
 }
@@ -84,60 +87,63 @@ h1 {
 #progressFill {
     width: 0%;
     height: 100%;
-    background: #4caf80;
+    background: linear-gradient(90deg, #8064d8, #4f9de8);
     border-radius: 20px;
     transition: width 0.3s ease;
 }
 
 #progressText {
-    margin-top: 10px;
-    color: #555;
+    margin-top: 12px;
+    color: #77718f;
 }
 
 /* TASK SECTION */
 .task-section {
     background: white;
     padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(88, 54, 168, 0.10);
 }
 
-.task-section h2 {
-    color: #243b6b;
-    margin-bottom: 20px;
-}
-
-/* TASK INPUT AREA */
+/* INPUTS */
 .task-input {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 22px;
 }
 
 .task-input input,
 .task-input select {
     flex: 1 1 180px;
     min-width: 0;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
+    padding: 13px;
+    border: 1px solid #d8d0ef;
+    border-radius: 8px;
+    background: #fbfaff;
+    color: #393052;
     font-size: 14px;
+    outline: none;
+}
+
+.task-input input:focus,
+.task-input select:focus {
+    border-color: #8064d8;
+    box-shadow: 0 0 0 3px rgba(128, 100, 216, 0.12);
 }
 
 .task-input button {
-    flex: 0 0 auto;
-    padding: 12px 20px;
-    background: #243b6b;
+    padding: 13px 22px;
+    background: linear-gradient(135deg, #7654cc, #4f83d8);
     color: white;
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
     cursor: pointer;
-    font-size: 14px;
+    font-weight: bold;
 }
 
 .task-input button:hover {
-    background: #17294d;
+    opacity: 0.9;
 }
 
 /* TASK LIST */
@@ -151,11 +157,12 @@ h1 {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
-    padding: 15px;
-    margin-bottom: 10px;
-    background: #f7f8fc;
-    border-radius: 8px;
-    border-left: 4px solid #243b6b;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #f8f6ff;
+    border-radius: 10px;
+    border-left: 5px solid #8064d8;
+    box-shadow: 0 2px 8px rgba(88, 54, 168, 0.06);
 }
 
 #taskList li span {
@@ -165,24 +172,25 @@ h1 {
 /* COMPLETED TASK */
 .completed {
     text-decoration: line-through;
-    color: #888;
+    color: #999;
 }
 
 /* DELETE BUTTON */
 .delete-btn {
-    background: #e74c3c;
-    color: white;
+    background: #ffe5eb;
+    color: #d33b60;
     border: none;
-    padding: 8px 12px;
-    border-radius: 6px;
+    padding: 9px 13px;
+    border-radius: 7px;
     cursor: pointer;
+    font-weight: bold;
 }
 
 .delete-btn:hover {
-    background: #c0392b;
+    background: #ffd0dc;
 }
 
-/* MOBILE RESPONSIVE DESIGN */
+/* MOBILE */
 @media (max-width: 600px) {
     body {
         padding: 15px;
