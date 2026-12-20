@@ -188,3 +188,117 @@ button:hover {
     }
 }
 
+/* WEEKLY STUDY CALENDAR */
+
+.calendar-section {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(88, 54, 168, 0.10);
+}
+
+.calendar-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.calendar-heading h2 {
+    color: #5936a8;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.calendar-navigation button {
+    background: #eeeaff;
+    color: #5936a8;
+    border: none;
+    padding: 9px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.calendar-navigation button:hover {
+    background: #dcd3ff;
+}
+
+#weekRange {
+    font-weight: bold;
+    color: #49377c;
+    font-size: 14px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.calendar-day {
+    background: #f8f6ff;
+    border: 1px solid #e8e2fa;
+    border-radius: 12px;
+    padding: 12px 8px;
+    min-height: 130px;
+    text-align: center;
+}
+
+.calendar-day.today {
+    border: 2px solid #8064d8;
+    background: #f0ebff;
+}
+
+.calendar-day h4 {
+    color: #5936a8;
+    margin-bottom: 7px;
+}
+
+.calendar-day .date-number {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.calendar-task {
+    background: #e5dcff;
+    color: #5936a8;
+    padding: 6px;
+    border-radius: 6px;
+    margin-top: 6px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.calendar-empty {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+    .calendar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calendar-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 400px) {
+    .calendar-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
