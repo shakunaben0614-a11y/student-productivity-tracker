@@ -139,23 +139,21 @@ function updateDashboard() {
         }
 
         // DUE DATE
-        const dueDate = document.createElement("small");
-        let dateText = "No deadline";
+      const dueDate = document.createElement("small");
 
-        if (task.dueDate) {
-            const date = new Date(task.dueDate + "T00:00:00");
+dueDate.textContent = "Due: " + (
+    task.dueDate
+        ? new Date(task.dueDate + "T00:00:00").toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        })
+        : "No deadline"
+);
 
-            dateText = date.toLocaleDateString("en-IN", {
-                day: "numeric",
-                month: "short",
-                year: "numeric"
-            });
-        }
-
-        dueDate.textContent = "Due date: " + dateText;
-        dueDate.style.display = "block";
-        dueDate.style.color = "#5936a8";
-        dueDate.style.marginTop = "5px";
+dueDate.style.display = "block";
+dueDate.style.color = "#8064d8";
+dueDate.style.marginTop = "5px";
 
         // ADD DETAILS
         details.append(name, subject, priority, dueDate);
